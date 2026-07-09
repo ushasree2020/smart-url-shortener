@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | Smart URL Shortener</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='dashboard.css') }}">
+
+</head>
+
+<body>
+
+<!-- ==========================
+BACKGROUND
+========================== -->
+
+<div class="background">
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+</div>
+
+<!-- ==========================
+NAVBAR
+========================== -->
+
+<nav>
+
+<div class="logo">
+
+<i class="fa-solid fa-link"></i>
+
+Smart URL Shortener
+
+</div>
+
+<div class="right-nav">
+
+<span class="user">
+
+<i class="fa-solid fa-user"></i>
+
+{{ username }}
+
+</span>
+
+<a href="/">
+
+<i class="fa-solid fa-house"></i>
+
+Home
+
+</a>
+
+<a href="/logout">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</div>
+
+</nav>
+
+<!-- ==========================
+MAIN CONTAINER
+========================== -->
+
+<div class="container">
+
+<h1>
+
+Dashboard Analytics
+
+</h1>
+
+<p class="subtitle">
+
+Manage all your shortened links in one place.
+
+</p>
+
+<!-- ==========================
+STATISTICS
+========================== -->
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<div class="icon blue">
+
+<i class="fa-solid fa-link"></i>
+
+</div>
+
+<div>
+
+<h3>Total URLs</h3>
+
+<h2>{{ total_urls }}</h2>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="icon green">
+
+<i class="fa-solid fa-chart-line"></i>
+
+</div>
+
+<div>
+
+<h3>Total Clicks</h3>
+
+<h2>{{ total_clicks }}</h2>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="icon orange">
+
+<i class="fa-solid fa-star"></i>
+
+</div>
+
+<div>
+
+<h3>Most Clicked</h3>
+
+{% if most_clicked %}
+
+<h2>{{ most_clicked.clicks }}</h2>
+
+<p>{{ most_clicked.short_code }}</p>
+
+{% else %}
+
+<h2>0</h2>
+
+<p>No Data</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="icon purple">
+
+<i class="fa-solid fa-calendar"></i>
+
+</div>
+
+<div>
+
+<h3>Latest URL</h3>
+
+{% if urls %}
+
+<h2>#{{ urls[0].id }}</h2>
+
+<p>{{ urls[0].created_at }}</p>
+
+{% else %}
+
+<h2>--</h2>
+
+<p>No URLs</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+SEARCH BAR
+========================== -->
+
+<div class="search-box">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Original URL or Short URL...">
+
+</div>
+
+<!-- ==========================
+TABLE START
+========================== -->
+
+<div class="table-container">
+
+<table id="urlTable">
+
+<thead>
+
+<tr>
+
+<th>Original URL</th>
+
+<th>Short URL</th>
+
+<th>Clicks</th>
+
+<th>Created</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for url in urls %}
+
+<tr>
+
+<td class="original">
+
+{{ url.original_url }}
+
+</td>
+
+<td>
+
+<a
+class="short-link"
+href="/{{ url.short_code }}"
+target="_blank">
+
+{{ request.host_url }}{{ url.short_code }}
+
+</a>
+
+</td>
+
+<td>
+
+<span class="badge">
+
+{{ url.clicks }}
+
+</span>
+
+</td>
+
+<td>
+
+{{ url.created_at }}
+
+</td>
+
+<td>
+<form
+action="/delete/{{ url.id }}"
+method="POST"
+style="display:inline;">
+
+<button
+type="submit"
+class="delete-btn"
+onclick="return confirm('Delete this URL?')">
+
+<i class="fa-solid fa-trash"></i>
+
+Delete
+
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% if urls|length == 0 %}
+
+<div class="empty-state">
+
+<div class="empty-icon">
+
+<i class="fa-solid fa-link-slash"></i>
+
+</div>
+
+<h2>
+
+No URLs Yet
+
+</h2>
+
+<p>
+
+Create your first shortened URL to start tracking clicks.
+
+</p>
+
+<a
+href="/"
+class="create-btn">
+
+<i class="fa-solid fa-plus"></i>
+
+Create URL
+
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<footer>
+
+<div class="footer-content">
+
+<div>
+
+<h3>
+
+<i class="fa-solid fa-link"></i>
+
+Smart URL Shortener
+
+</h3>
+
+<p>
+
+Professional Full Stack URL Management System
+
+</p>
+
+</div>
+
+<div class="footer-right">
+
+<p>
+
+Built with
+
+<i class="fa-solid fa-heart"></i>
+
+using Flask • SQLite • HTML • CSS • JavaScript
+
+</p>
+
+<p>
+
+© 2026 All Rights Reserved
+
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+</body>
+
+</html>

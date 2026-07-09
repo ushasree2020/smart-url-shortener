@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Smart URL Shortener</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='login.css') }}">
+
+</head>
+
+<body>
+
+<div class="background">
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+</div>
+
+<div class="login-container">
+
+    <!-- LEFT PANEL -->
+
+    <div class="left-panel">
+
+        <div class="logo-circle">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+        </div>
+
+        <h1>Create Account</h1>
+
+        <p>
+
+            Join <strong>Smart URL Shortener</strong> and start creating secure short links instantly.
+
+        </p>
+
+        <div class="city">
+
+            <i class="fa-solid fa-building"></i>
+            <i class="fa-solid fa-building"></i>
+            <i class="fa-solid fa-building"></i>
+            <i class="fa-solid fa-building"></i>
+            <i class="fa-solid fa-building"></i>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="right-panel">
+
+        <div class="top-icon">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+        </div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+
+            Register to continue to Smart URL Shortener
+
+        </p>
+
+        {% if error %}
+
+        <div class="error-box">
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+        <form action="/register" method="POST">
+
+            <label>Username</label>
+
+            <div class="input-box">
+
+                <i class="fa-regular fa-user"></i>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter username"
+                    required>
+
+            </div>
+
+            <label>Password</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create password"
+                    required>
+
+                <span
+                    class="toggle-password"
+                    onclick="togglePassword()">
+
+                    <i
+                        id="eye"
+                        class="fa-regular fa-eye"></i>
+
+                </span>
+
+            </div>
+
+            <button
+                type="submit"
+                class="login-btn">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                &nbsp;
+
+                Create Account
+
+            </button>
+
+            <div class="bottom-text">
+
+                Already have an account?
+
+                <a href="/login">
+
+                    Login
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='login.js') }}"></script>
+
+</body>
+
+</html>

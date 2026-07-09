@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart URL Shortener</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- Background -->
+
+<div class="background">
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+</div>
+
+<!-- ==========================
+        NAVBAR
+=========================== -->
+
+<nav>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-link"></i>
+
+        Smart URL Shortener
+
+    </div>
+
+    <div class="nav-links">
+
+        <span class="welcome">
+
+            👋 Welcome,
+
+            <strong>{{ username }}</strong>
+
+        </span>
+
+        <a href="/dashboard">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Dashboard
+
+        </a>
+
+        <a href="/logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- ==========================
+        HERO
+=========================== -->
+
+<section class="hero">
+
+<div class="hero-left">
+
+<h1>
+
+Shorten
+
+<span>
+
+Long URLs
+
+</span>
+
+Instantly 🚀
+
+</h1>
+
+<p>
+
+Create clean, shareable links in seconds.
+
+Track clicks, manage your URLs, and access them anywhere through your personal dashboard.
+
+</p>
+
+<div class="features">
+
+<div class="feature">
+
+<i class="fa-solid fa-bolt"></i>
+
+Fast
+
+</div>
+
+<div class="feature">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+Secure
+
+</div>
+
+<div class="feature">
+
+<i class="fa-solid fa-chart-simple"></i>
+
+Analytics
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+        RIGHT CARD
+=========================== -->
+
+<div class="card">
+
+<h2>
+
+<i class="fa-solid fa-scissors"></i>
+
+Shorten Your URL
+
+</h2>
+
+<p class="card-text">
+
+Paste your long URL below to generate a secure short link.
+
+</p>
+
+{% if error %}
+
+<div class="error-box">
+
+{{ error }}
+
+</div>
+
+{% endif %}
+
+<form action="/shorten"
+      method="POST">
+
+<label>
+
+Original URL
+
+</label>
+
+<input
+
+type="text"
+
+name="url"
+
+placeholder="https://example.com"
+
+required>
+
+<button type="submit">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+Generate Short URL
+
+</button>
+
+</form>
+<!-- ==========================
+        RESULT
+=========================== -->
+
+{% if short_url %}
+
+<div class="result-card">
+
+<div class="success-icon">
+
+<i class="fa-solid fa-circle-check"></i>
+
+</div>
+
+<h3>
+
+Your Short URL is Ready 🎉
+
+</h3>
+
+<p>
+
+Share this link with anyone.
+
+</p>
+
+<div class="url-box">
+
+<input
+
+type="text"
+
+id="shortLink"
+
+value="{{ short_url }}"
+
+readonly>
+
+</div>
+
+<div class="button-group">
+
+<button
+type="button"
+class="copy-btn"
+onclick="copyLink()">
+
+<i class="fa-regular fa-copy"></i>
+
+Copy Link
+
+</button>
+
+<a
+
+href="{{ short_url }}"
+
+target="_blank"
+
+class="visit-btn">
+
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+Open Link
+
+</a>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</section>
+
+<!-- ==========================
+FEATURES SECTION
+=========================== -->
+
+<section class="info-section">
+
+<div class="info-card">
+
+<i class="fa-solid fa-bolt"></i>
+
+<h3>Lightning Fast</h3>
+
+<p>
+
+Generate secure short links instantly with a single click.
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<i class="fa-solid fa-chart-column"></i>
+
+<h3>Analytics</h3>
+
+<p>
+
+Track every click through your personal dashboard.
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<i class="fa-solid fa-lock"></i>
+
+<h3>Secure</h3>
+
+<p>
+
+Your URLs are protected with secure authentication.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ==========================
+FOOTER
+=========================== -->
+
+<footer>
+
+<p>
+
+© 2026 Smart URL Shortener • Built with ❤️ using Flask
+
+</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
